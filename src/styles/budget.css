@@ -1,0 +1,255 @@
+/* ==========================================================================
+   BUDGET MANAGEMENT STYLES
+   Matches Figma Screen 03 (Budget Management) & Sheet K (Budget Cards)
+   ========================================================================== */
+
+/* Top Dark Summary Banner */
+.budget-banner {
+  background-color: var(--brand-primary);
+  border: 1px solid var(--brand-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  color: var(--text-on-brand);
+  padding: 22px 26px;
+}
+
+.budget-banner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(220px, 1.35fr);
+  align-items: center;
+}
+
+.budget-banner-col {
+  padding: 0 22px;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.budget-banner-col:first-child {
+  padding-left: 0;
+}
+
+.budget-banner-col:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.budget-banner-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-on-brand-muted);
+}
+
+.budget-banner-value {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--text-on-brand);
+}
+
+.budget-banner-sub {
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.budget-banner-usage-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.budget-banner-pct {
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--text-on-brand);
+}
+
+/* 2-Column Category Budget Grid */
+.budget-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.budget-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 22px;
+  transition: border-color 0.15s ease;
+}
+
+.budget-card:hover {
+  border-color: var(--border-strong);
+}
+
+.budget-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.budget-card-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.budget-icon-box {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 12px;
+  background-color: var(--brand-mint);
+  color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.budget-card-title {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.budget-card-limit {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+.budget-card-top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.budget-edit-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  opacity: 0.45;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.budget-card:hover .budget-edit-btn,
+.budget-card:focus-within .budget-edit-btn {
+  opacity: 1;
+}
+
+.budget-edit-btn:hover {
+  background-color: var(--brand-mint-light);
+  color: var(--brand-primary);
+}
+
+.budget-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.budget-spent-text {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.budget-remaining-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.budget-remaining-over {
+  color: var(--status-error);
+  font-weight: 500;
+}
+
+/* Footer Info Note */
+.budget-info-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+
+.budget-info-note svg {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .budget-banner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+
+  .budget-banner-col {
+    padding: 0 16px;
+  }
+
+  .budget-banner-col:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .budget-banner-col:nth-child(even) {
+    padding-right: 0;
+    border-right: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .budget-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .budget-edit-btn {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .budget-banner {
+    padding: 18px;
+  }
+
+  .budget-banner-grid {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+
+  .budget-banner-col {
+    padding: 0 0 14px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .budget-banner-col:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}

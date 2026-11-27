@@ -1,0 +1,259 @@
+/* ==========================================================================
+   PENNYWISE DESIGN SYSTEM TOKENS & BASE STYLES
+   Source of truth: Figma Color System (A), Typography (B), Spacing/Radius (C)
+   ========================================================================== */
+
+:root {
+  /* Brand Colors */
+  --brand-primary: #173F32;
+  --brand-primary-pressed: #102D24;
+  --brand-secondary: #2E7055;
+  --brand-mint: #DDF3E5;
+  --brand-mint-hover: #CBEAD7;
+  --brand-mint-pressed: #B4DFC5;
+  --brand-mint-light: #EEF8F1;
+
+  /* Background & Surface */
+  --bg-app: #F7F8F6;
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F1F3F0;
+  --bg-overlay: rgba(37, 43, 40, 0.45);
+
+  /* Borders */
+  --border-default: #E6EAE6;
+  --border-strong: #CBD2CC;
+  --border-mint: #D2EADB;
+
+  /* Text Colors */
+  --text-primary: #252B28;
+  --text-secondary: #747C76;
+  --text-on-brand: #FFFFFF;
+  --text-on-brand-muted: rgba(255, 255, 255, 0.72);
+
+  /* Accent Colors */
+  --accent-blue: #4C8DD6;
+  --accent-blue-bg: #E8F1FC;
+  --accent-blue-text: #2F6DB3;
+
+  --accent-violet: #8A6FD1;
+  --accent-violet-bg: #F0EBFA;
+  --accent-violet-text: #6B4FB8;
+
+  --accent-coral: #E8806A;
+  --accent-coral-bg: #FCECE8;
+  --accent-coral-text: #C85B45;
+
+  --accent-sand: #D8B26A;
+  --accent-sand-muted: #E6CFA3;
+  --accent-sage-muted: #84AC9A;
+
+  --accent-teal: #2A9D8F;
+  --accent-teal-bg: #E5F5F3;
+  --accent-teal-text: #1F7A6F;
+
+  --accent-pink: #D96BA0;
+  --accent-pink-bg: #FCEBF3;
+  --accent-pink-text: #B84D81;
+
+  --accent-gray: #C7CDC9;
+
+  /* Status Colors */
+  --status-success: #2E8B57;
+  --status-success-bg: #E3F4EA;
+  --status-success-text: #237044;
+
+  --status-warning: #E5A000;
+  --status-warning-bg: #FDF3D9;
+  --status-warning-text: #B07800;
+
+  --status-error: #D9534F;
+  --status-error-hover: #C6433F;
+  --status-error-pressed: #A83532;
+  --status-error-disabled: #EAB8B6;
+  --status-error-bg: #FBE7E6;
+  --status-error-text: #B83B37;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Spacing Scale (Sheet C) */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+
+  /* Corner Radius (Sheet C) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Elevation (Sheet C - visual approximations) */
+  --shadow-card: 0 2px 10px rgba(23, 63, 50, 0.04), 0 1px 2px rgba(23, 63, 50, 0.03);
+  --shadow-modal: 0 20px 50px rgba(23, 63, 50, 0.18), 0 6px 16px rgba(23, 63, 50, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(46, 112, 85, 0.16);
+  --shadow-focus-error: 0 0 0 3px rgba(217, 83, 79, 0.14);
+
+  /* Layout Dimensions (visual approximations) */
+  --sidebar-width: 248px;
+  --header-height: 76px;
+  --content-max-width: 1320px;
+}
+
+/* Optional Dark Theme Support (triggered from Settings > Appearance) */
+[data-theme='dark'] {
+  --bg-app: #111815;
+  --bg-surface: #18221E;
+  --bg-muted: #202D28;
+  --bg-overlay: rgba(5, 10, 8, 0.65);
+
+  --border-default: #293832;
+  --border-strong: #394D45;
+  --border-mint: #244839;
+
+  --text-primary: #F1F5F2;
+  --text-secondary: #9EACA4;
+
+  --brand-mint: #214636;
+  --brand-mint-hover: #285441;
+  --brand-mint-pressed: #31644E;
+  --brand-mint-light: #1A2D25;
+
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --shadow-modal: 0 24px 56px rgba(0, 0, 0, 0.5);
+}
+
+/* CSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--text-primary);
+  background-color: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+/* Typography Helper Classes (Sheet B) */
+.text-display {
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.text-h1 {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.text-h2 {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.text-h3 {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.text-body {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.text-caption {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+.text-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}

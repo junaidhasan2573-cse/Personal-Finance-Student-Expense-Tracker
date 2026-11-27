@@ -1,0 +1,281 @@
+/* ==========================================================================
+   TRANSACTIONS PAGE & EMPTY STATE STYLES
+   Matches Figma Screen 02 (Transactions), Screen 08 (Modal), Screen 09 (Empty)
+   ========================================================================== */
+
+/* Filter Bar Card */
+.tx-filter-card {
+  padding: 16px 20px;
+}
+
+.tx-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.45fr) repeat(3, minmax(145px, 1fr)) auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.tx-search-wrap {
+  position: relative;
+}
+
+.tx-search-wrap .header-search-icon {
+  left: 13px;
+}
+
+.tx-search-wrap .form-input {
+  padding-left: 38px;
+}
+
+/* Table Card Header & Summary Pills */
+.tx-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.tx-summary-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tx-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.tx-summary-pill strong {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tx-summary-pill-income {
+  background-color: var(--status-success-bg);
+  color: var(--text-secondary);
+}
+
+.tx-summary-pill-income strong {
+  color: var(--status-success-text);
+}
+
+.tx-summary-pill-expense {
+  background-color: var(--status-error-bg);
+  color: var(--text-secondary);
+}
+
+.tx-summary-pill-expense strong {
+  color: var(--status-error-text);
+}
+
+.tx-summary-pill-net {
+  background-color: var(--brand-mint);
+  color: var(--text-secondary);
+}
+
+.tx-summary-pill-net strong {
+  color: var(--brand-primary);
+}
+
+/* Table Cell Refinements */
+.tx-cell-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 180px;
+}
+
+.tx-cell-title {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tx-cell-sub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.tx-amount-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.tx-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.45;
+  transition: opacity 0.15s ease;
+}
+
+.data-table tbody tr:hover .tx-row-actions,
+.data-table tbody tr:focus-within .tx-row-actions {
+  opacity: 1;
+}
+
+.tx-row-action-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tx-row-action-btn:hover {
+  background-color: var(--bg-muted);
+  color: var(--brand-primary);
+}
+
+.tx-row-action-btn-danger:hover {
+  background-color: var(--status-error-bg);
+  color: var(--status-error);
+}
+
+/* Pagination Footer */
+.tx-pagination-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-default);
+}
+
+.tx-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background-color: var(--brand-mint-light);
+  border-color: var(--brand-secondary);
+}
+
+.pagination-btn.active {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--text-on-brand);
+  font-weight: 600;
+}
+
+.pagination-btn:disabled {
+  color: var(--text-secondary);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Modal Form Spacing */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Empty State Typography */
+.empty-state-title {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.empty-state-desc {
+  max-width: 360px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.empty-state-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.empty-state-secondary-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-primary);
+  transition: color 0.15s ease;
+}
+
+.empty-state-secondary-link:hover {
+  color: var(--brand-secondary);
+  text-decoration: underline;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1120px) {
+  .tx-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tx-filter-search-group {
+    grid-column: 1 / -1;
+  }
+
+  .tx-export-btn-wrap {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 640px) {
+  .tx-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tx-export-btn-wrap {
+    justify-content: stretch;
+  }
+
+  .tx-export-btn-wrap .btn {
+    width: 100%;
+  }
+
+  .tx-row-actions {
+    opacity: 1;
+  }
+}

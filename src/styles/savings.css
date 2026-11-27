@@ -1,0 +1,248 @@
+/* ==========================================================================
+   SAVINGS GOALS STYLES
+   Matches Figma Screen 05 (Savings Goals) & Sheet K (Savings Cards)
+   ========================================================================== */
+
+/* Top Soft-Mint Summary Banner */
+.savings-banner {
+  background-color: var(--brand-mint-light);
+  border: 1px solid var(--border-mint);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 22px 26px;
+}
+
+.savings-banner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(220px, 1.35fr);
+  align-items: center;
+}
+
+.savings-banner-col {
+  padding: 0 22px;
+  border-right: 1px solid var(--border-mint);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.savings-banner-col:first-child {
+  padding-left: 0;
+}
+
+.savings-banner-col:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.savings-banner-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.savings-banner-value {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--text-primary);
+}
+
+.savings-banner-sub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.savings-banner-progress-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.savings-banner-pct {
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* 2x2 Savings Goal Cards Grid */
+.savings-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.savings-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+  transition: border-color 0.15s ease;
+}
+
+.savings-card:hover {
+  border-color: var(--border-strong);
+}
+
+.savings-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.savings-card-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.savings-card-top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.savings-card-action {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  opacity: 0.45;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.savings-card:hover .savings-card-action,
+.savings-card:focus-within .savings-card-action {
+  opacity: 1;
+}
+
+.savings-card-action:hover {
+  background-color: var(--brand-mint-light);
+  color: var(--brand-primary);
+}
+
+.savings-card-action-danger:hover {
+  background-color: var(--status-error-bg);
+  color: var(--status-error);
+}
+
+.savings-amount-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.savings-saved-amount {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text-primary);
+}
+
+.savings-saved-caption {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+
+.savings-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.savings-pct-text {
+  font-weight: 600;
+  color: var(--brand-secondary);
+}
+
+/* Monthly Savings Plan Table */
+.savings-plan-table {
+  min-width: 620px;
+}
+
+.savings-plan-goal {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.savings-plan-needed {
+  font-weight: 600;
+  color: var(--brand-secondary);
+}
+
+.savings-plan-total-row td {
+  font-weight: 700;
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-default);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .savings-banner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+
+  .savings-banner-col {
+    padding: 0 16px;
+  }
+
+  .savings-banner-col:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .savings-banner-col:nth-child(even) {
+    padding-right: 0;
+    border-right: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .savings-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .savings-card-action {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .savings-banner {
+    padding: 18px;
+  }
+
+  .savings-banner-grid {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+
+  .savings-banner-col {
+    padding: 0 0 14px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-mint);
+  }
+
+  .savings-banner-col:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}

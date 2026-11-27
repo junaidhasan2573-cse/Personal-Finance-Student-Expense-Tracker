@@ -1,0 +1,178 @@
+/* ==========================================================================
+   ANALYTICS & REPORTS STYLES
+   Matches Figma Screen 04 (Analytics & Reports) & Sheet J (Chart Styles)
+   ========================================================================== */
+
+/* Top 4 Compact Metric Cards */
+.analytics-metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+}
+
+.analytics-metric-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.analytics-accent-bar {
+  width: 3px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.analytics-metric-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.analytics-metric-value {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text-primary);
+}
+
+.analytics-metric-sub {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+/* Category Breakdown Horizontal Bars (Screen 04) */
+.category-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.category-breakdown-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.category-breakdown-name {
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.category-breakdown-track {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-muted);
+  overflow: hidden;
+}
+
+.category-breakdown-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.category-breakdown-amount {
+  text-align: right;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Month-to-Month Comparison Table */
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.comparison-table th {
+  padding: 0 0 10px;
+  text-align: left;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.comparison-table td {
+  padding: 12px 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.comparison-table tbody tr:last-child td {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.comparison-total-row td {
+  font-weight: 700;
+  padding-top: 14px;
+}
+
+.change-positive-good {
+  color: var(--status-success);
+  font-weight: 600;
+}
+
+.change-negative-alert {
+  color: var(--status-error);
+  font-weight: 600;
+}
+
+/* Spending Insights Soft Mint Card */
+.insights-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.insights-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.insights-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--text-primary);
+}
+
+.insights-dot {
+  width: 7px;
+  height: 7px;
+  min-width: 7px;
+  border-radius: var(--radius-full);
+  margin-top: 6px;
+}
+
+@media (max-width: 560px) {
+  .category-breakdown-row {
+    grid-template-columns: 82px minmax(0, 1fr) 56px;
+    gap: 8px;
+  }
+
+  .comparison-table {
+    font-size: 12px;
+  }
+}
