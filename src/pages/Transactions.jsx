@@ -42,6 +42,7 @@ export default function Transactions() {
     openAddTransactionModal,
     openEditTransactionModal,
     deleteTransaction,
+    deleteAllTransactions,
     showToast,
   } = useFinance();
 
@@ -55,6 +56,7 @@ export default function Transactions() {
   const [typeFilter, setTypeFilter] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
   const [txToDelete, setTxToDelete] = useState(null);
+  const [deleteAllModalOpen, setDeleteAllModalOpen] = useState(false);
 
   const fmt = (amount, extraOptions = {}) =>
     formatCurrency(amount, {
@@ -203,6 +205,16 @@ export default function Transactions() {
     setTxToDelete(null);
   };
 
+  const confirmDeleteAll = () => {
+    deleteAllTransactions();
+    setSearchQuery('');
+    setGlobalSearch('');
+    setCategoryFilter('all');
+    setTypeFilter('all');
+    setCurrentPage(1);
+    setDeleteAllModalOpen(false);
+  };
+
   // Screen 09 — Empty State when zero transactions exist in the app
   if (transactions.length === 0) {
     return (
@@ -329,10 +341,18 @@ export default function Transactions() {
             </select>
           </div>
 
-          <div className="tx-export-btn-wrap">
+          <div className="tx-filter-actions">
             <Button variant="outline" onClick={handleExportCsv}>
               <Download size={15} strokeWidth={2} />
               <span>Export CSV</span>
+            </Button>
+
+            <Button
+              variant="danger"
+              onClick={() => setDeleteAllModalOpen(true)}
+            >
+              <Trash2 size={15} strokeWidth={2} />
+              <span>Delete All</span>
             </Button>
           </div>
         </div>
@@ -507,7 +527,7 @@ export default function Transactions() {
         </section>
       )}
 
-      {/* Delete Confirmation Modal */}
+      {/* Single Transaction Delete Confirmation Modal */}
       <Modal
         isOpen={Boolean(txToDelete)}
         onClose={() => setTxToDelete(null)}
@@ -533,6 +553,35 @@ export default function Transactions() {
             {formatShortDate(txToDelete.date)})?
           </p>
         )}
+      </Modal>
+
+      {/* Delete All Transactions Confirmation Modal */}
+      <Modal
+        isOpen={deleteAllModalOpen}
+        onClose={() => setDeleteAllModalOpen(false)}
+        title="Delete All Transactions"
+        subtitle="This clears every transaction across all months and resets your balance to 0."
+        maxWidth={440}
+        footer={
+          <>
+            <Button variant="outline" onClick={() => setDeleteAllModalOpen(false)}>
+              Cancel
+            </Button>
+            <Button variant="danger" onClick={confirmDeleteAll}>
+              Delete All ({transactions.length})
+            </Button>
+          </>
+        }
+      >
+        <p className="text-body-sm">
+          Are you sure you want to permanently delete all{' '}
+          <strong>
+            {transactions.length}{' '}
+            {transactions.length === 1 ? 'transaction' : 'transactions'}
+          </strong>{' '}
+          (including previous months)? Your Total Balance and monthly spending charts
+          will reset to <strong>{fmt(0)}</strong>.
+        </p>
       </Modal>
     </>
   );

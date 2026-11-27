@@ -56,6 +56,8 @@ export default function Dashboard() {
     recentTransactions,
   } = analytics;
 
+  const hasTransactions = transactions.length > 0;
+
   // Dynamic Insight Banner copy matching Figma Screen 01
   const rateComparison =
     currentMonthSummary.savingsRate >= previousMonthSummary.savingsRate
@@ -133,8 +135,10 @@ export default function Dashboard() {
             <Lightbulb size={18} strokeWidth={2} />
           </div>
           <p className="insight-text">
-            <strong>Insight</strong> · You&apos;ve saved {currentMonthSummary.savingsRate}% of
-            your income this month, {rateComparison}. {budgetAdviceText}
+            <strong>Insight</strong> ·{' '}
+            {hasTransactions
+              ? `You've saved ${currentMonthSummary.savingsRate}% of your income this month, ${rateComparison}. ${budgetAdviceText}`
+              : 'No activity recorded yet. Add your first income or expense to start tracking live balances and insights.'}
           </p>
         </div>
 
@@ -268,7 +272,9 @@ export default function Dashboard() {
 
           {visibleRecentTransactions.length === 0 ? (
             <p className="text-body-sm text-secondary" style={{ padding: '16px 0' }}>
-              No transactions match &ldquo;{globalSearch}&rdquo;.
+              {trimmedSearch
+                ? `No transactions match “${globalSearch}”.`
+                : 'No transactions yet. Add your first income or expense to get started.'}
             </p>
           ) : (
             <div className="recent-tx-list">

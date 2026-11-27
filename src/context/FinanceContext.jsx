@@ -29,7 +29,10 @@ const STORAGE_KEYS = {
   goals: 'pennywise_v1_goals',
   profile: 'pennywise_v1_profile',
   preferences: 'pennywise_v1_preferences',
-  auth: 'pennywise_v1_auth',
+  openingBalance: 'pennywise_v1_opening_balance',
+  useHistoricalDemo: 'pennywise_v1_historical_demo',
+  rememberAuth: 'pennywise_v2_remember_auth',
+  sessionAuth: 'pennywise_v1_session_auth',
 };
 
 function loadFromStorage(key, fallback) {
@@ -39,6 +42,16 @@ function loadFromStorage(key, fallback) {
     return JSON.parse(raw);
   } catch {
     return fallback;
+  }
+}
+
+function getInitialAuthState() {
+  try {
+    const remembered = localStorage.getItem(STORAGE_KEYS.rememberAuth) === 'true';
+    const sessionActive = sessionStorage.getItem(STORAGE_KEYS.sessionAuth) === 'true';
+    return remembered || sessionActive;
+  } catch {
+    return false;
   }
 }
 
@@ -60,9 +73,17 @@ export function FinanceProvider({ children }) {
   const [preferences, setPreferences] = useState(() =>
     loadFromStorage(STORAGE_KEYS.preferences, INITIAL_PREFERENCES)
   );
-  const [isAuthenticated, setIsAuthenticated] = useState(() =>
-    loadFromStorage(STORAGE_KEYS.auth, true)
-  );
+  const [isAuthenticated, setIsAuthenticated] = useState(getInitialAuthState);
+  const [openingBalance, setOpeningBalance] = useState(() => {
+    const savedTx = loadFromStorage(STORAGE_KEYS.transactions, INITIAL_TRANSACTIONS);
+    if (Array.isArray(savedTx) && savedTx.length === 0) return 0;
+    return loadFromStorage(STORAGE_KEYS.openingBalance, HISTORICAL_BASE_BALANCE);
+  });
+  const [useHistoricalDemo, setUseHistoricalDemo] = useState(() => {
+    const savedTx = loadFromStorage(STORAGE_KEYS.transactions, INITIAL_TRANSACTIONS);
+    if (Array.isArray(savedTx) && savedTx.length === 0) return false;
+    return loadFromStorage(STORAGE_KEYS.useHistoricalDemo, true);
+  });
 
   // Global UI states
   const [globalSearch, setGlobalSearch] = useState('');
@@ -97,8 +118,18 @@ export function FinanceProvider({ children }) {
   }, [preferences]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.auth, JSON.stringify(isAuthenticated));
-  }, [isAuthenticated]);
+    localStorage.setItem(
+      STORAGE_KEYS.openingBalance,
+      JSON.stringify(openingBalance)
+    );
+  }, [openingBalance]);
+
+  useEffect(() => {
+    localStorage.setItem(
+      STORAGE_KEYS.useHistoricalDemo,
+      JSON.stringify(useHistoricalDemo)
+    );
+  }, [useHistoricalDemo]);
 
   // Apply Light / Dark / System theme to document root
   useEffect(() => {
@@ -163,8 +194,20 @@ export function FinanceProvider({ children }) {
   };
 
   const deleteTransaction = (id) => {
-    setTransactions((prev) => prev.filter((tx) => tx.id !== id));
+    const remaining = transactions.filter((tx) => tx.id !== id);
+    setTransactions(remaining);
+    if (remaining.length === 0) {
+      setOpeningBalance(0);
+      setUseHistoricalDemo(false);
+    }
     showToast('Transaction deleted');
+  };
+
+  const deleteAllTransactions = () => {
+    setTransactions([]);
+    setOpeningBalance(0);
+    setUseHistoricalDemo(false);
+    showToast('All transactions deleted');
   };
 
   // --- Budget Actions ---
@@ -223,23 +266,51 @@ export function FinanceProvider({ children }) {
     setPreferences((prev) => ({ ...prev, ...updates }));
   };
 
+  const clearAllData = () => {
+    setTransactions([]);
+    setSavingsGoals([]);
+    setOpeningBalance(0);
+    setUseHistoricalDemo(false);
+    showToast('All transactions, goals, and balances cleared to 0');
+  };
+
   const resetDemoData = () => {
     setTransactions(INITIAL_TRANSACTIONS);
     setBudgets(INITIAL_BUDGETS);
     setSavingsGoals(INITIAL_SAVINGS_GOALS);
     setProfile(INITIAL_PROFILE);
     setPreferences(INITIAL_PREFERENCES);
+    setOpeningBalance(HISTORICAL_BASE_BALANCE);
+    setUseHistoricalDemo(true);
     showToast('Demo data restored');
   };
 
-  const login = (email) => {
+  const login = (email, rememberMe = false) => {
     if (email && email.trim()) {
       setProfile((prev) => ({ ...prev, email: email.trim() }));
+    }
+    try {
+      sessionStorage.setItem(STORAGE_KEYS.sessionAuth, 'true');
+      if (rememberMe) {
+        localStorage.setItem(STORAGE_KEYS.rememberAuth, 'true');
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.rememberAuth);
+      }
+      localStorage.removeItem('pennywise_v1_auth');
+    } catch {
+      // Ignore storage errors
     }
     setIsAuthenticated(true);
   };
 
   const logout = () => {
+    try {
+      sessionStorage.removeItem(STORAGE_KEYS.sessionAuth);
+      localStorage.removeItem(STORAGE_KEYS.rememberAuth);
+      localStorage.removeItem('pennywise_v1_auth');
+    } catch {
+      // Ignore storage errors
+    }
     setIsAuthenticated(false);
   };
 
@@ -274,14 +345,29 @@ export function FinanceProvider({ children }) {
   const analytics = useMemo(() => {
     const currentMonthSummary = getMonthSummary(transactions, ACTIVE_MONTH);
     const previousMonthSummary = getMonthSummary(transactions, PREVIOUS_MONTH);
-    const totalBalance = getTotalBalance(transactions, HISTORICAL_BASE_BALANCE);
+
+    const effectiveBaseBalance = transactions.length === 0 ? 0 : openingBalance;
+    const totalBalance = getTotalBalance(transactions, effectiveBaseBalance);
+
+    const effectiveHistoricalMonths =
+      useHistoricalDemo && transactions.length > 0
+        ? HISTORICAL_MONTHS
+        : HISTORICAL_MONTHS.map((month) => ({
+            ...month,
+            income: 0,
+            expenses: 0,
+          }));
 
     const currentCategorySpending = getCategorySpending(transactions, ACTIVE_MONTH);
     const previousCategorySpending = getCategorySpending(transactions, PREVIOUS_MONTH);
     const budgetOverview = getBudgetOverview(budgets, currentCategorySpending);
     const donutBreakdown = getDonutBreakdown(currentCategorySpending);
     const categoryBreakdown = getSortedCategoryBreakdown(currentCategorySpending);
-    const sixMonthData = getSixMonthSeries(transactions, HISTORICAL_MONTHS, ACTIVE_MONTH);
+    const sixMonthData = getSixMonthSeries(
+      transactions,
+      effectiveHistoricalMonths,
+      ACTIVE_MONTH
+    );
     const savingsSummary = getSavingsSummary(savingsGoals, CURRENT_DATE);
 
     const incomeChangePct = getPercentChange(
@@ -349,7 +435,14 @@ export function FinanceProvider({ children }) {
       recentTransactions,
       notificationsList,
     };
-  }, [transactions, budgets, savingsGoals, budgetAlertsEnabled]);
+  }, [
+    transactions,
+    budgets,
+    savingsGoals,
+    budgetAlertsEnabled,
+    openingBalance,
+    useHistoricalDemo,
+  ]);
 
   const value = {
     transactions,
@@ -367,12 +460,14 @@ export function FinanceProvider({ children }) {
     addTransaction,
     updateTransaction,
     deleteTransaction,
+    deleteAllTransactions,
     updateBudgetLimit,
     addSavingsGoal,
     contributeToGoal,
     deleteSavingsGoal,
     updateProfile,
     updatePreferences,
+    clearAllData,
     resetDemoData,
     login,
     logout,

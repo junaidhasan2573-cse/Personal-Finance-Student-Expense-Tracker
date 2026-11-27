@@ -11,7 +11,7 @@ export default function Login() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState(profile.email || 'junaid.hasan@diu.edu.bd');
   const [password, setPassword] = useState('pennywise123');
-  const [rememberMe, setRememberMe] = useState(true);
+  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
@@ -42,12 +42,12 @@ export default function Login() {
       });
     }
 
-    login(email.trim());
+    login(email.trim(), rememberMe);
     navigate('/');
   };
 
   const handleGoogleLogin = () => {
-    login(email.trim() || 'junaid.hasan@diu.edu.bd');
+    login(email.trim() || 'junaid.hasan@diu.edu.bd', rememberMe);
     navigate('/');
   };
 
